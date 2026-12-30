@@ -11,7 +11,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Bounded frontiers at rank four}
 \fancyhead[R]{\small\color{sea}Kleitman--West problem}
-\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.1.0\quad 30 December 2026}
 \fancyfoot[R]{\color{ink}\thepage}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -40,7 +40,7 @@
 {\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
 {\small\textsuperscript{2}Cornell University}\\[2pt]
 {\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{\small 30 December 2026\vspace{-5pt}}
+\date{\small\color{sea}Research preprint v1.1.0\quad 30 December 2026\vspace{-5pt}}
 \begin{document}
 \maketitle
 \newcommand{\HH}{\mathcal H}
@@ -527,18 +527,20 @@ Each cell has length $B+j-a$ in the free third letter.
 Let
 \[
  C=\min\big(\{N+1-p_2\}\cup
- \{p'_2-p_2:p'\text{ is an earlier relevant pair}\}\big).
+ \{p'_2-p_2:p'\text{ is a minimal missing pair of }F,\ p'_1<p_1\}\big).
 \]
-
-We explain a detail of the cap in this definition.
-A minimal missing pair with first entry below $p_1$
-but not yet relevant might obstruct extending the
-$j$ direction. In applying the comparison, take the
-minimum also over \emph{all} such minimal missing
-pairs. They are bounded in number, and any pair with
-$p'_2<p_2+W$ would already be relevant. Thus the
-only effect of the additional restrictions is to
-cap new extensions at a length at least $W$.
+The cap accounts for all earlier minimal missing pairs, including
+those outside the relevant list. If $p'_2<p_2+W$, then
+$(p_1,p_1+1,p_2+W-1)$ is an added cell above $p'$,
+so $p'$ is already relevant. Consequently any additional
+constraint from an irrelevant pair has length at least $W$.
+For example, take $F$ to consist of all words on $[k]$ and
+all words with extreme pair $(1,k+1)$, with $k\ge6$ and
+$N\ge k+2$. Add the cells $(2,3,k+1)$ and $(2,4,k+1)$.
+Only $p=(2,k+1)$ is relevant. Replacing the second cell
+by $(2,3,k+2)$ without imposing the cap loses shiftedness,
+since $(1,3,k+2)$ is absent. The earlier minimal missing
+pair $(1,k+2)$ gives exactly the required cap $C=1$.
 
 One may remove $T$ as a whole and replace it by an
 initial line in the $a$ direction at $i=j=0$.
@@ -625,7 +627,7 @@ in the family. For a base $J$ equal to $G$ or its
 modified version let $c_J$ be the largest weight
 of a minimal missing word minus $m$. Let $g_J$ be
 the minimum
-weight of a maximal word minus $m+B-1$.
+weight of a maximal word minus $(m+B-1)$.
 By \cite[Sections 1--3]{Lines}, the best centered
 gain at signed change $v$, $|v|\le(1/2+o(1))B$, is
 \begin{equation}\label{localres}
@@ -858,7 +860,7 @@ is therefore impossible.
 \end{proof}
 
 \section{Checks and scope}
-The script \href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.0.0/checks/four_frontiers.py}{\texttt{four\_frontiers.py}} constructs families of
+The script \href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.1.0/checks/four_frontiers.py}{\texttt{four\_frontiers.py}} constructs families of
 four-sets and recounts induced edges by multiplicities of
 three-sets, with contacts into the complete family counted
 separately. This verifies 96 two-free-letter diagrams
@@ -881,7 +883,7 @@ The comparison with an arbitrary preceding base in
 the proof allows changes of the extremal contacts
 elsewhere and a restricted cap.
 
-The file \href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.0.0/lean/FourFrontiers.lean}{\texttt{FourFrontiers.lean}} checks selected
+The file \href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.1.0/lean/FourFrontiers.lean}{\texttt{FourFrontiers.lean}} checks selected
 identities for cells and offsets, the limiting price
 test, slope estimates and the pair-count margins.
 The structural statements, the preceding localization
@@ -893,10 +895,10 @@ a proof of the asymptotic comparisons.
 No priority claim is made.
 
 \section*{Sources and verification}
-The \href{https://github.com/Kohze/kleitman-west-bounded-rank-four/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.0.0/Bounded-Frontiers-at-Rank-Four.tex}{\LaTeX{} source},
-\href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
-\href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
-\href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+The \href{https://github.com/Kohze/kleitman-west-bounded-rank-four/releases/tag/v1.1.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.1.0/Bounded-Frontiers-at-Rank-Four.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.1.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.1.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.1.0/evidence/lean.txt}{kernel log} records the checks of selected
 declarations. The main theorems rely on the written proofs.
 
 \section*{Generative AI disclosure}
@@ -904,26 +906,24 @@ OpenAI Codex contributed substantially to the mathematical development, checking
 
 \begin{thebibliography}{99}
 \bibitem{Lines} R. Gounder and S. Schmidt, \emph{Optimal clique
-extensions in Johnson graphs}, companion preprint, 30 December 2026.
+extensions in Johnson graphs}, \href{https://github.com/Kohze/kleitman-west-clique-extensions/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Triples} R. Gounder and S. Schmidt, \emph{Bounded frontiers
-for optimal triple systems}, companion preprint, 30 December 2026.
+for optimal triple systems}, \href{https://github.com/Kohze/kleitman-west-bounded-triples/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{TriplesRec} R. Gounder and S. Schmidt, \emph{The Kleitman--West
-problem for triples}, companion preprint, 30 December 2026.
+problem for triples}, \href{https://github.com/Kohze/kleitman-west-triples/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Search} R. Gounder and S. Schmidt, \emph{A subexponential
-algorithm for the Kleitman--West problem}, companion preprint,
-30 December 2026.
+algorithm for the Kleitman--West problem}, \href{https://github.com/Kohze/kleitman-west-subexponential/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Frequency} R. Gounder and S. Schmidt, \emph{How often
-signed orders fail for triples}, companion preprint, 30 December 2026.
+signed orders fail for triples}, \href{https://github.com/Kohze/kleitman-west-triples-frequency/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Common} R. Gounder and S. Schmidt, \emph{Common elements
-in optimal Johnson families}, companion preprint, 30 December 2026.
+in optimal Johnson families}, \href{https://github.com/Kohze/kleitman-west-common-elements/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{AFNW} B. M. \'Abrego, S. Fern\'andez-Merchant, M. G. Neubauer
 and W. Watkins, \emph{Sum of squares of degrees in a graph},
 \href{https://arxiv.org/abs/0808.2234}{arXiv:0808.2234}.
 \bibitem{Sparse} R. Gounder and S. Schmidt, \emph{Exact rank reduction
-for sparse Johnson families}, companion preprint, 30 December 2026.
+for sparse Johnson families}, \href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Mixed} R. Gounder and S. Schmidt, \emph{Mixed extremal
-shapes near complete Johnson families}, companion preprint,
-30 December 2026.
+shapes near complete Johnson families}, \href{https://github.com/Kohze/kleitman-west-mixed-shapes/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{AK} R. Ahlswede and G. O. H. Katona,
 \href{https://real.mtak.hu/21103/1/paper_37.pdf}{\emph{Graphs with
 maximal number of adjacent pairs of edges}}, Acta Math. Acad.
