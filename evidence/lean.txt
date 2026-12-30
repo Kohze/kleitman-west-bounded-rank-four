@@ -1,0 +1,25 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+491b4ca7b593d4ac6b330ed2695488ccefa6a4e5a74317d4751be946283cbe17  FourFrontiers.lean
+'FourFrontiers.middleWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.volumeTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.rowL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.rowG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.holeCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.addCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.twoSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.limitingPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.localWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.negativeSegment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.localSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.localDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.localBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.pairGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.splitGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.overlapGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.longest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFrontiers.lineGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying CubeReview.FourFrontiers
+Exit status 0

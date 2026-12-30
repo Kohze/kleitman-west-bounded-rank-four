@@ -1,0 +1,934 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype}
+\usepackage{xcolor,booktabs,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdfauthor={Robin Gounder and Samuel Schmidt},
+ pdftitle={Bounded frontiers at rank four}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Bounded frontiers at rank four}
+\fancyhead[R]{\small\color{sea}Kleitman--West problem}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}[1]{\binom{#1}{2}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{2pt plus 1pt}
+\raggedbottom
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\av}{\overline d}
+\newcommand{\set}[2]{\binom{#1}{#2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}[1]{\mathcal C(#1)}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\bad}{\mathcal B}
+\title{\vspace{-30pt}\bfseries\color{ink}Bounded frontiers at rank four}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small 30 December 2026\vspace{-5pt}}
+\begin{document}
+\maketitle
+\newcommand{\HH}{\mathcal H}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{abstract}
+At rank four we bound the number of maximal members
+and minimal missing members of every shifted optimal
+family in a Johnson graph by an absolute constant.
+In particular the edge-isoperimetric function of
+$J(n,4)$ has a polynomial-time algorithm in the
+ground size, with an unspecified constant exponent.
+We give a uniform search with an explicit
+quasipolynomial running time and an ineffective
+starting dimension. The proof uses two reductions.
+We compare changes in a diagram with two free letters,
+including the effect of letters beyond its support.
+The next diagram has three specified letters and
+is compared with unions of lines at each of a bounded
+number of minimal missing pairs.
+\end{abstract}
+
+\section{The bound and its inputs}
+Write $J(n,r)$ for the graph on the $r$-subsets of
+$[n]$ in which vertices differing by a single exchange
+are neighbors. We call the vertices words and their
+entries letters. An optimal family induces the largest
+possible number of edges at its size. A shifted family
+is an ideal in the coordinatewise order of increasing
+tuples. Its two frontiers are its maximal words and
+its minimal missing words.
+
+\begin{theorem}\label{main}
+There is a constant $C$ such that both frontiers of
+every shifted optimal family in $J(n,4)$ have size
+at most $C$, for every $n\ge4$.
+\end{theorem}
+
+A shifted optimum always exists by shifting
+\cite[Lemma 3.1]{Zeng}. Thus for some fixed exponent
+the entire profile can be computed in polynomial time:
+try all sets of at most $C$ words as generators of a
+downward closure and retain the best at each size.
+For an explicit algorithm try sets of at most
+$\lceil\log_2(n+1)\rceil$ words. The latter search
+takes $\exp(O(\log^2 n))$ time and is guaranteed correct
+for all sufficiently large $n$. We do not obtain a
+numerical value of $C$ or the starting dimension.
+The same reasoning applies to the edge boundary since
+a family $X$ induces $e(X)$ edges and has boundary
+$4(n-4)|X|-2e(X)$.
+
+We use the recursive decomposition of \cite{Search}
+and its last-scale refinement in \cite{Lines}. The
+following list specifies the parts used. Work along
+sequences with $n\to\infty$ and pass to subsequences
+as needed.
+
+\begin{enumerate}
+\item By \cite[Section 7]{Search} we may complement
+the family and reverse the labels to obtain an
+orientation of size $\binom k4+y$, with
+$0\le y<\binom k3$ and $\lim k/n\ge2^{-1/4}$.
+At an interior limiting fraction of this binomial
+step the family consists of the complete family on
+$[k]$ and a shifted optimal triple link at $k+1$.
+At the upper endpoint it is supported on $[k+1]$.
+At the lower endpoint it contains the complete family
+on $[k]$. This use of orientation allows a limiting
+tie in density.
+\item At the lower endpoint, increments $y=o(k^2)$
+are covered by \cite[Corollary 3]{Triples}. For
+$y=\Omega(k^2)$, $y=o(k^3)$, apply the first refinement
+of \cite[Sections 3--7]{Search}. It specifies the first
+and last letters and leaves two free letters. There is
+a shifted base of whole cells outside the complete family.
+Either there is one more partial cell of interior
+limiting density, with optimal shifted graph link,
+or there is a nested change of $o(k^2)$ words. These
+are the cases of Sections 2--4 below.
+\item For a nested decrease restrict to the support of
+the base and take the reversed complement as in
+\cite[Section 7]{Search}. In either direction the next
+step is a positive increment over a shifted base
+specified by the first and last letters, with the
+clipping and pivot conditions of that paper. For
+$o(k)$ words the increment is a clique by \cite{Lines}.
+For an increment between $\Omega(k)$ and $o(k^2)$
+the step with one free letter in \cite[Section 3]{Lines}
+gives another shifted base of whole cells and a final
+clique change. We analyze this step in Sections 5--7.
+\end{enumerate}
+
+The first new task is to bound the number of corners
+at the two-letter stage. A bound on the number of cells
+alone would not suffice for the next step.
+
+\section{Two free letters}
+Put $n=k+d$ and use zero-based indices $(i,j)$ for the
+extreme letters $1+i,k+1+j$ with $0\le j<d$.
+The middle ground has size $w=k-1+j-i$. A diagram
+$H$ is an ideal of these pairs. Write $F_H$ for the
+complete family on $[k]$ with the whole cells of $H$
+adjoined. The decomposition gives $q=|H|=o(k)$.
+Consequently the elementary cell geometry used below
+is away from the boundary where two middle letters
+might fail to fit. Put
+\[
+ S=k^2/2,\qquad P=\sum_H i,\quad Q=\sum_H j,\quad
+ D=Q-P,\qquad V_H=\sum_H\binom w2 .
+\]
+In doubled edge units subtract the score of the
+complete family and a charge of $4(k-3)$ per additional
+word. The resulting score of $F_H$ is
+\begin{equation}\label{full}
+ A_H=4\sum_H(i+j)\binom w2 .
+\end{equation}
+Indeed a shifted word contributes $\sum_l(x_l-l)$
+ordinary edges by decreasing exchanges. A shifted
+middle family $Z$ in a cell contributes
+$e(Z)+(k-3+3i+j)|Z|$ in ordinary units. For a full
+cell this gives \eqref{full}. For a partial addable
+cell one may use any shifted optimal graph on its
+middle ground. For a deletion from a removable cell
+use the reversed complement on that ground.
+The same full-cell calculation is used in \cite{Mixed}.
+
+For two diagrams $H,H'$ with the same $q$, use
+$\Delta$ for new minus old, let $l=|H'\setminus H|$
+and $u=\Delta V_H$. Direct expansion gives
+\begin{align}
+ u&=k\Delta D+O(q^2 l),\label{volume}\\
+ \Delta A_H&=4S\Delta(P+Q)+O(k q^2 l).\label{moment}
+\end{align}
+Only the changed cells enter the errors. We will need
+the following comparison at scales much smaller than
+$q^2S$.
+
+\begin{lemma}\label{price}
+In case 2 of Section 1 with $q\to\infty$,
+\begin{equation}\label{ineq}
+ 4\Delta(P+Q)\le
+ (2+o(1))|\Delta D|+O(q+q^2l/k).
+\end{equation}
+This holds also for the diagram left after removing
+any fixed number of initial rows, provided its remaining
+size $q$ tends to infinity. In that case all quantities
+refer to the remaining diagram and its rows start
+again at zero.
+\end{lemma}
+
+\paragraph{Removing initial rows.}
+We first justify the last assertion as a reduction.
+Discard words containing any of the first $s$ letters
+for fixed $s$, and renumber. Both $n$ and $k$ decrease
+by $s$. The surviving cells are exactly the remaining
+rows, and a single partial cell either survives or
+disappears. A nested error stays nested and remains
+$o(k^2)$. The complete family on the reduced inner
+ground is retained. The restricted family is optimal
+against other extensions of this complete family,
+up to $O_s(q S)$ in score: keep the discarded words
+fixed and observe that a word avoiding the first $s$
+letters has at most $4s$ neighbors using those letters.
+The two extensions have the same size and differ in
+$O(q S)$ words, all outside their common complete
+family. In proving the lemma we allow this error.
+In particular the cap $d$ for competing diagrams
+remains the original $d$, even when a competitor
+would no longer be shifted across the discarded rows.
+
+\section{Paying for a change in volume}
+We prove Lemma~\ref{price}. For a graph on $w$ letters
+write $M_2(w,t)$ for the maximum number of adjacent
+edge pairs among $t$ edges. For $w=k+O(q+1)$ and
+$0\le t\le\binom w2$ put
+\[
+ b(w,t)=2(w-2)t-2M_2(w,t).
+\]
+We use the following estimates. With $v=\{x\}$ let
+\[
+ H_2(x)=\min\{v-v^{3/2},1-v-(1-v)^{3/2}\}.
+\]
+It is even, periodic and $1/2$-Lipschitz. Then
+\begin{equation}\label{graph}
+ b(w,t)=2k S H_2(t/S)+O((q+1)S).
+\end{equation}
+Indeed by Ahlswede and Katona \cite{AK} it suffices to
+use the graph consisting of a clique and part of one
+more row, and its complementary construction. For
+$t=\binom a2+v$ with $0\le v<a$, the first has doubled
+edge-pair count $2\binom a2(a-2)+2(a-1)v+v(v-1)$,
+equal to $(2t)^{3/2}+O(k^2)$. Apply also at the
+complementary size, using regularity for the boundary,
+and replace $\binom w2$ by $S$ at cost $O((q+1)S)$.
+The Lipschitz bound follows by differentiating the
+two selected branches.
+
+Let $t$ be the signed size change from $F_H$.
+For an interior partial cell the centered score above
+$A_H$ is at most
+$-2k S H_2(t/S)+O(q S)$ by \eqref{graph} and the
+cell calculation. We take $H$ to omit that cell.
+For $|t|=o(S)$ the same bound holds with an additional
+$o(k S)$ error by the degree bound.
+
+In the competing diagram the required residual is
+$t-u$. We can use
+$O(1+|u|/S)$ complete cells in order and at most
+one partial cell. This uses only $O(q)$ indices since
+$|u|=O(k q^2)$ and $q=o(k)$. Additions can extend the
+first column and deletions can use maximal cells.
+The target remains above the complete family size.
+Whole cells have centered cost at most $O(q S)$ each.
+Each changes the argument of $H_2$ by $1+O(q/k)$ in
+absolute value. Thus the competitor attains at least
+\[
+ A_{H'}-2k S H_2((t-u)/S)-O(q S+q|u|).
+\]
+This proves
+\begin{equation}\label{target}
+ \Delta A_H\le (1+o(1))k|u|+O(q S)
+\end{equation}
+by the Lipschitz bound whenever the original change
+is an interior cell or $|u|=\Omega(S)$. In the latter
+case $o(k S)$ is absorbed by $o(k|u|)$.
+
+\paragraph{Small changes.}
+It remains to prove \eqref{target} when both $|t|$
+and $|u|$ are $o(S)$. We give the details because an
+error of $o(k S)$ need not suffice for this comparison.
+Use $L_B(s)$ for the edge-pair count of a lexicographic
+segment of $s$ edges on $B+1$ letters, and $G_B(s)$
+for the excess of the quasi-complete graph at size
+$\binom B2+s$ over the complete graph on $B$ letters
+and $(B-1)s$ contacts, as in \cite[Section 2]{Frequency}.
+For either function $J$ at $B=k+O(q+1)$ and
+$0\le a\le b=o(k^2)$,
+\begin{equation}\label{row}
+ 2J(b)-2J(a)=k(b-a)+o(k)(b-a)+O(k^2).
+\end{equation}
+For $L$ the successive complete rows have lengths
+$B-i$ and doubled gains per word $B-i-1+4i$ on a
+whole row. For $G$ their lengths are $B+i$ and the
+doubled excess per word is $B+i-1+2i$. All used
+indices are $o(k)$, and the two endpoint rows cost
+$O(k^2)$ in the estimate. The same difference
+bound holds for the maximum of the two functions.
+At these sparse sizes $M_2(B+1,s)=L_B(s)$, by
+\cite[Lemma 4]{TriplesRec} or directly by \cite{AK}.
+Also changing the ground by $O(q+1)$ letters changes
+$M_2$ by at most $O((q+1)s)$: delete random letters
+to lose an expected $O((q+1)s/k)$ edges of the graph
+and fill back to size $s$. Each lost edge costs
+$O(k)$ adjacent pairs.
+
+\paragraph{Holes.}
+For a deletion of size $h=o(S)$ from $F_H$ let $W$
+be the first row length. Each deleted word outside
+the complete family has degree at least $3k-O(q+1)$
+in $F_H$: there are $2(w-2)$ moves within the cell
+and $k-O(q+1)$ moves decreasing the last letter
+below its original value to an inner letter. If
+the third letter is already exterior, the latter
+moves lead to preceding cells of the diagram.
+For this count we may exclude letters below the
+first one and all letters already present. The holes
+are supported on $[k+W]$. By sparse rank reduction
+\cite{Sparse} their internal edge count is at most
+$M_2(k+W-2,h)$. Thus their centered contribution
+above $A_H$ is at most
+\begin{equation}\label{holes}
+ -2kh+2M_2(k,h)+O((q+1)h).
+\end{equation}
+This expression is attainable up to the stated error
+in $H'$ by deleting from a removable cell, using
+the graph formula and the ground comparison. By
+\eqref{row} it costs at most $(1+o(1))k$ per word
+plus a total $O(q S)$ to change the number of holes
+by $|u|$, provided the sign stays the same.
+
+\paragraph{Additions.}
+For an addition of $t=o(S)$ words over $F_H$, split
+it into $a$ words on $[k+W]$ and $b$ words using a
+letter above $k+W$. A word in the first part has at
+most $k+O(q+1)$ contacts with $F_H$. Either its last
+letter is changed, or it must acquire a letter among
+the first $q$ to enter an occupied cell. Its part has
+at most $M_2(k+W-2,a)$ internal edges by \cite{Sparse}.
+For the second part count all its contacts with the
+complete family on $[k+W]$, including those with the
+first part. Set $B=k+W-2$ and $d'=d-W$. Write
+$P_4(B,d',b)$ for the maximum number of edges among
+$b$ words exterior to this complete family less
+$(B-1)$ times the number of words with at least two
+exterior letters. The bound on the centered contribution
+is
+\begin{equation}\label{extra}
+ -2kt+2M_2(k,a)+2P_4(B,d',b)+O((q+1)t).
+\end{equation}
+When $d'=0$ take $b=0$ and omit this term.
+
+We first show how to attain \eqref{extra} up to the
+indicated error at \emph{any} competing diagram $H'$
+of $q$ cells, also for changed $a,b=o(S)$ with the
+corresponding error. Put the first part in the addable
+cell of column zero, with last letter $k+1$, using
+an optimal shifted graph. For the second part start
+with an optimal exterior construction on $k+W$ inner
+letters with $d'$ exterior labels. Reduce the number
+of inner letters to $k-q-2$ by uniformly deleting
+$W+q+2$ inner letters. Some choice loses only
+$O((q+1)b/k)$ words by averaging. Map the remaining
+inner labels into $[q+3,k]$ and the exterior labels
+into $[k+2,k+d]$. There is room since $W\ge1$.
+Fill arbitrarily back to size $b$ on this ground
+with exterior words. They are outside $H'$ and
+disjoint from the first part. Each retained word
+with one exterior label receives $k-3$ contacts with
+the complete family on $[k]$. Relative to the
+original construction the lost words and the change
+of contact count cost at most $O((q+1)b)$ edges.
+Other contacts may be ignored. This proves the
+attainment claim without requiring the resulting
+family to be shifted.
+
+If more additions are needed, increase $a$ and use
+\eqref{row}. For fewer, decrease $b$ first, then $a$.
+For the step decreasing $b$ by $v$ we have
+\begin{equation}\label{shrink}
+ 2P_4(B,d',b-v)\ge 2P_4(B,d',b)-kv-o(k)v-O(k^2).
+\end{equation}
+Indeed $d'/B\le2^{1/4}-1+o(1)<1/3$. Apply the
+one-split formula in \cite[Theorem 2]{Frequency}.
+The alternatives are $L_B(b)$ and
+\[
+ G_B(s)+2z+\max\{L_{B-1}(z),G_{B-1}(z)\},\qquad s+z=b.
+\]
+In a split one may shrink $z$ first with $s$ fixed
+since the constraint on $z$ is an upper bound. Once
+$z=0$, a single quasi-complete link of size increment
+$s$ or smaller is feasible since $s\le Bd'+\binom{d'}2$.
+Now \eqref{row} proves \eqref{shrink}.
+Consequently the change in \eqref{extra} costs at
+most $(1+o(1))k|u|+O(q S)$, including the construction
+errors. If signs change, pass through zero, adding
+the bounds on the two sides. This proves \eqref{target}.
+Substitution of \eqref{volume} and \eqref{moment}
+proves Lemma~\ref{price}.
+
+\section{Bounding the corners in the first diagram}
+\begin{lemma}\label{first}
+Both frontiers of $H$ have bounded size.
+\end{lemma}
+\begin{proof}
+Suppose not and take a sequence of diagrams with
+$q\to\infty$ and unbounded numbers of corners tending
+to infinity. Let the row and column lengths divided
+by $q$ have coordinatewise limits $(a_i)$ and $(b_j)$,
+using zero padding. Then
+\[
+ \sum_i a_i+\sum_j b_j\le1,\qquad
+ \lim 2Q/q^2=\sum_i a_i^2,\quad
+ \lim 2P/q^2=\sum_j b_j^2 .
+\]
+Indeed any fixed numbers of rows and columns overlap
+in a bounded number of cells. The squared tails are
+bounded by the largest omitted normalized length.
+Write $\rho=\lim\min(1,d/q)$.
+
+If $\rho>0$, put $v=\sum_i a_i$. Pack $v$ into parts
+of size $\rho$ with at most one smaller last part,
+and put $1-v$ into one column. These limiting
+proportions are realized by diagrams of size $q$:
+fill successive rows up to the cap, followed by
+one shorter row and a first-column extension.
+Rounding the allocated numbers to integers changes
+the limits by zero. The two limiting square sums
+can only increase. In fact the sum on the row side
+is maximal only for this packing, by transferring
+mass between any two positive parts below the cap
+until one is full or the other zero. The inequality
+for infinitely many parts follows by truncation,
+packing the tail as well. On the column side equality
+requires all the available mass in a single column.
+For $\rho=0$ simply use a single column, since the
+row square sum vanishes. By \eqref{ineq} neither
+square sum can increase strictly without a decrease
+in the other. Indeed the left side has coefficient
+four and the volume term on the right has coefficient
+two, and the error is $o(q^2)$.
+
+Consequently only a fixed number $s$ of limiting
+row lengths are positive, and any remaining limiting
+mass is in a single column. Remove these $s$ rows.
+Use $q$ now for the remaining size, which must tend
+to infinity on a sequence with unbounded numbers
+of corners. If the remaining mass was positive,
+the longest column has length $q-o(q)$. Otherwise
+the remaining size is of smaller order than the
+original size and $d\ge q$ eventually. In this case
+repeat the square-sum comparison on the remaining
+diagram by the last part of Lemma~\ref{price}.
+The cap is now at least the entire size. Thus the
+first row and first column together have all but
+$o(q)$ cells. This conclusion includes the single
+column case.
+
+If the longest line has size $q-D_*$ with $D_*=o(q)$,
+pack all $D_*$ remaining cells into that line.
+A long row in this argument occurs only when
+$d\ge q$. The moment in its direction increases by
+$qD_*+O(D_*^2+D_*)$ while the other moment drops by
+$O(D_*^2+D_*)$. This follows by counting pairs,
+since a cell off the long line pairs with at most
+one cell of it in the perpendicular direction.
+If both initial lines have positive limiting length,
+keep the first row fixed and move the $D_*=o(q)$
+cells off both axes to the end of the first column.
+The column moment increases by at least $c qD_*$
+for some $c>0$, up to $O(D_*^2+D_*)$, and the
+row moment drops by $O(D_*^2+D_*)$. Indeed outside
+the first row every other column has only cells from
+the set being moved. In each case $l=D_*$, so
+\eqref{ineq} forces $D_*=O(1)$. A hook with boundedly
+many further cells, together with a bounded number
+of initial rows, has bounded frontiers. This is a
+contradiction.
+\end{proof}
+
+\section{One free letter}
+After a possible restriction and reversed complementation,
+the base $F$ now has the following form. On its support
+it is determined by the first and last letters, recording
+the first only in a low strip of length $o(k)$ and the
+last only in a high strip near $k$ of length $o(k)$.
+The upper support restriction, if present, is included
+in the last record. Its ideal of extreme pairs has a
+bounded number of minimal missing pairs. For $F_H$ this
+follows from Lemma~\ref{first}, and reversal on a smaller
+ground interchanges the two frontiers. More explicitly
+subtract the index of each position from its letter
+to obtain weakly increasing coordinates. Restriction
+clips the maximal tuples and discards infeasible
+minimal missing tuples. The reverse complement then
+swaps the lists, as in \cite[Section 2]{Search}.
+
+Use $N$ for the current ground and suppose the positive
+increment over $F$ has size $\Omega(k)$ and $o(k^2)$.
+The last refinement of \cite{Lines} gives an ideal $G$
+obtained by adding $o(k)$ cells to $F$, now specifying
+the first two and last letters $(x,y,z)$. All added
+cells have $x,y=o(k)$ and $z=k+o(k)$. We call such
+cells near. The optimal family differs from $G$ by
+a nested change of signed size $t$ with
+$|t|\le(1/2+o(1))k$. Here and below $k$ may be
+replaced by the support size in a reversal, which is
+asymptotic to the original $k$.
+
+We analyze each minimal missing extreme pair
+$p=(p_1,p_2)$ of $F$ which lies below the extreme
+pair of at least one added cell. Such a pair has
+$p_1=o(k)$ and $p_2=k+o(k)$. To see the lower bound
+on $p_2$, a value separated below $k$ by a fixed
+positive fraction would allow a linear number of
+intermediate last letters at first letter $p_1$
+and second letter $p_1+1$. Each corresponding cell
+would be forced outside $F$ and inside $G$.
+Order the relevant pairs by increasing $p_1$, hence
+decreasing $p_2$.
+
+For a fixed $p$ take all added cells above it and
+write their indices as
+\[
+ x=p_1+i,\qquad y=p_1+1+a,\qquad z=p_2+j .
+\]
+They form a finite ideal $T$ in
+\[
+ 0\le i\le a,\qquad j\ge0
+\]
+with coordinatewise order. Indeed every such predecessor
+above $p$ is outside $F$. Put $q=|T|=o(k)$,
+$W=|\{j:(0,0,j)\in T\}|$ and $B=p_2-p_1-2\sim k$.
+Each cell has length $B+j-a$ in the free third letter.
+Let
+\[
+ C=\min\big(\{N+1-p_2\}\cup
+ \{p'_2-p_2:p'\text{ is an earlier relevant pair}\}\big).
+\]
+
+We explain a detail of the cap in this definition.
+A minimal missing pair with first entry below $p_1$
+but not yet relevant might obstruct extending the
+$j$ direction. In applying the comparison, take the
+minimum also over \emph{all} such minimal missing
+pairs. They are bounded in number, and any pair with
+$p'_2<p_2+W$ would already be relevant. Thus the
+only effect of the additional restrictions is to
+cap new extensions at a length at least $W$.
+
+One may remove $T$ as a whole and replace it by an
+initial line in the $a$ direction at $i=j=0$.
+One may also use a line of length at most $C$ in
+the $j$ direction at $i=a=0$. More generally any
+ideal on $i=0$ within that cap is feasible for the
+replacement. Predecessors with smaller first letter
+are in $F$ by the cap and those with smaller last
+letter at first letter $p_1$ are in $F$ by minimality.
+There is no occupied successor of a removed cell
+outside $T$. If the first $j$ line is kept, one
+may replace just the tail $a\ge1$ by a line in
+the $a$ direction starting at $(0,1,0)$ or in
+the $j$ direction at that point through length
+$\min(W,C)$, or a diagram made from the two.
+This tail is again an upper set among the added
+cells.
+
+\section{Local score comparison at one free letter}
+Put $m=\wt(p_1,p_1+1,p_1+2,p_2)$, where $\wt(x)$
+is the sum of letters less the sum of their positions.
+Center doubled scores in this section by subtracting
+$2m+B-1$ per word. For an added cell the lowest and
+highest weights are
+\[
+ m+i+2a+j,\qquad m+B-1+i+a+2j .
+\]
+Thus its centered full score is
+\begin{equation}\label{line}
+ (2i+3a+3j)(B+j-a).
+\end{equation}
+
+Consider either all of $T$, or its tail after the first
+$j$ line. Write $h$ for the number of cells under
+comparison. For $T$ use $a_0(i)=i$, for the tail use
+$a_0(i)=\max(1,i)$. The following statistics refer
+only to the part under comparison:
+\[
+ P=\sum(a-a_0(i)),\quad Q=\sum j,\quad
+ R=\binom h2-P-Q,\quad I=\sum i .
+\]
+Here $P,Q$ count pairs on the same $a$ or $j$ line,
+respectively. Let $L$ be the greatest length of
+either kind of line. It is attained at the least
+point of the relevant part. The maximum $i$ is
+$O(\sqrt h)$, since an index $i$ forces the triangle
+of pairs $0\le i'\le a'\le i$ at $j=0$, with at
+most the origin omitted. Thus $I=O(h^{3/2})$, and
+$I=O(\sqrt h D_*)$ if all but $D_*$ cells lie on
+one or more lines at $i=0$.
+
+\begin{lemma}\label{local}
+Consider a feasible comparison of Section 5 with
+$h\to\infty$ in which the replacement uses $h$ cells
+at $i=0$ and changes $l$ cells in each direction.
+Then
+\begin{equation}\label{localcost}
+ 3\Delta(P+Q)\le
+ |\Delta(Q-P)|+O(I+h+h^2 l/B).
+\end{equation}
+If the replacement is a pure $a$ line and
+$R+2Q=\Theta(h^2)$ with $h^2/B$ bounded away
+from zero, the right side can be reduced by
+$\Omega(h^2)$.
+\end{lemma}
+
+\begin{proof}
+The indices under comparison are $O(h)$ in the
+local coordinates, even if a much longer first $j$
+line is retained. By \eqref{line} the change in
+centered full score is
+\[
+ 3B\Delta(P+Q)+O(BI+h^2 l),
+\]
+and the signed volume change is
+$\Delta(Q-P)+O(I)$. Indeed at $i=0$ the offset
+$a_0$ is constant, and $|a_0(i)-a_0(0)|\le i$.
+All the variations of the quadratic terms come
+from the changed cells.
+
+We justify the cost of the final clique change
+carefully, since a best contact might occur elsewhere
+in the family. For a base $J$ equal to $G$ or its
+modified version let $c_J$ be the largest weight
+of a minimal missing word minus $m$. Let $g_J$ be
+the minimum
+weight of a maximal word minus $m+B-1$.
+By \cite[Sections 1--3]{Lines}, the best centered
+gain at signed change $v$, $|v|\le(1/2+o(1))B$, is
+\begin{equation}\label{localres}
+ -B|v|+v^2+
+ \begin{cases}
+ 2v c_J&v\ge0,\\
+ 2v g_J&v<0 .
+ \end{cases}
+\end{equation}
+The modified base has the same record conditions,
+since only near cells changed, with the strips widened
+by $o(k)$ if necessary. Deletion can be performed on
+the supporting ground, since the base has no words
+beyond it. In both bases $c_J,g_J=o(B)$. For the
+upper bound on the external degree and lower bound
+on the internal minimum use \cite[Section 3]{Lines},
+with two low and one high position. The reverse
+bounds follow from a local addable and removable
+cell. Explicitly the first unoccupied cell along
+the $a$ line at $i=j=0$ is addable, and any maximal
+index of the replaced part is removable. Both have
+local coordinates $O(h+1)$.
+
+For the same signed $t$, the new correction in
+\eqref{localres} can be worse by at most $O(Bh)$.
+Indeed a lost minimal missing word either was added
+or has an immediate predecessor removed. A lost
+maximal word was removed or has an immediate successor
+added. The outer indices of such words are within
+one coordinate step of changed indices. For either
+old frontier the free letter is at the corresponding
+end of its interval. Thus the relevant old offset
+was $O(h)$, and local alternatives in the new diagram
+are available within the same bound. This argument
+applies as well when the first $j$ line is kept.
+
+Write $z$ for the signed change still needed in
+addition to $t$, so $|z|\le|\Delta(Q-P)|+O(I)$.
+For $z=o(B)$ use \eqref{localres} directly at
+$t+z$. On $0\le v\le(1/2+o(1))B$ the slope of
+the positive branch is $-B+2v+2c_J$ with
+$-O(h)\le c_J\le o(B)$. It lies between
+$-B-O(h)$ and $B$. In terms of the absolute size
+of deletions replace $c_J$ by $-g_J$ with the
+same bounds. Thus the cost is at most
+$(B+O(h))|z|$ even across zero.
+
+If $|z|/B$ has positive finite limit $v$, use whole
+cells and one segment locally, with no need to use
+the distant optimum. In the increasing direction
+extend the $a$ line. In the decreasing direction
+remove maximal cells from the part under comparison.
+There are enough since $z=O(h^2)=o(Bh)$. Each whole
+cell changes volume by $B+O(h)$ and has centered
+score $O(Bh)$. The limiting centered loss in units
+$B^2$ is $H_1(u\pm v)$, where $u=\lim t/B$ and
+$H_1(x)=\{x\}(1-\{x\})$, with the sign of $z$.
+Indeed a partial line has consecutive weights as
+in \eqref{line}. The previous loss was $H_1(u)$
+since all offsets are $o(B)$. The increase is at
+most $H_1(v)<v$ by subadditivity. If $|z|/B$ tends
+to infinity the cost is $O(B^2+h|z|)=o(B|z|)$
+by the same construction. These comparisons prove
+\eqref{localcost} by optimality. For the pure $a$
+replacement the absolute volume change is
+$R+2Q+O(I)$, giving the strict improvement asserted
+in the lemma on any subsequence with the stated
+properties.
+\end{proof}
+
+\section{Concentration at a minimal pair}
+\begin{lemma}\label{last}
+At each relevant pair all but a bounded number of
+cells of $T$ are on at most two lines at $i=0$.
+\end{lemma}
+\begin{proof}
+Proceed through the bounded list in Section 5.
+For the first pair $W\le C$. At a later pair,
+$W\le C+O(1)$. Indeed any excess cells on its
+first $j$ line also lie in the region of the
+earlier pair determining the cap, with positive
+first coordinate in that earlier system. There
+are only boundedly many such cells by induction.
+An irrelevant pair cannot give an excess. We
+prove the assertion assuming this cap bound.
+
+We use two elementary pair estimates. In either
+a whole region or a tail, a longest line of length
+$L$ has at most one pair with each off-line cell
+in the perpendicular direction. Thus for
+$D_*=h-L$,
+\begin{equation}\label{pair}
+ R\ge(L-1)D_*,\qquad \min(P,Q)\le\binom{D_*+1}2 .
+\end{equation}
+The latter follows by counting pairs perpendicular
+to the long direction. The same lower bound for
+$R$ with $L$ replaced by any line length also holds.
+If $R-\min(P,Q)\le o(h^2)$ then $L=h-o(h)$.
+For a limiting ratio $L/h\in[1/2,1)$ this follows
+from \eqref{pair}, whose normalized difference has
+a positive limit. At a positive ratio below $1/2$
+use $\min(P,Q)\le h(L-1)/2$ in place of its second
+bound. At limiting ratio zero both counts are
+$o(h^2)$.
+
+Suppose first $q\to\infty$ with $\lim W/q<1/2$.
+On the whole region the pure $a$ comparison has
+$\Delta(P+Q)=R$ and $|\Delta(Q-P)|=R+2Q$.
+Also $Q\le q(W-1)/2$ and $R\ge(W-1)(q-W)$.
+Thus $Q\le (1-\eta)R$ for some $\eta>0$. By
+\eqref{localcost}, $R=o(q^2)$, so $Q=o(q^2)$.
+The longest $a$ line has length $q-D_*$ with
+$D_*=o(q)$, by the bound on $P$ using the maximum
+line length. Repeat the pure $a$ comparison with
+$l=D_*$, $I=O(\sqrt q D_*)$, and
+$Q\le\binom{D_*+1}2$. Equations \eqref{pair} and
+\eqref{localcost} give $D_*=O(1)$.
+
+Suppose next $W/q\to1/2$ with $h=q-W>W$.
+Use the same comparison on the whole region,
+with $q$ cells. Write $T_2$ for the length of the
+$j$ line at $(i,a)=(0,1)$, the longest such line
+after the first. Put $D_*=h-T_2$. If the lengths
+of all the $j$ lines after the first are $v_l$,
+\begin{align*}
+ R-Q&\ge (W-1)(h-W)/2+\tfrac12\sum_l v_l(W-v_l)\\
+    &\ge (W-1)(h-W)/2+h(W-T_2)/2
+      \ge c qD_*
+\end{align*}
+for some $c>0$. The first inequality counts disjoint
+pairs with the first line and subtracts
+$Q=\binom W2+\sum_l\binom{v_l}2$.
+Here $R+2Q=\Theta(q^2)$ and $I=O(\sqrt q D_*)$
+because both indicated lines are at $i=0$. If
+$q^2/B$ stays bounded away from zero, the strict
+improvement in Lemma~\ref{local} contradicts
+$R\ge Q$ since its errors are $o(q^2)$.
+Thus $q^2=o(B)$ along a possible exceptional
+sequence. The error $q^3/B$ is then $o(q)$.
+Using \eqref{localcost} once more gives $D_*=O(1)$.
+
+It remains that $h=q-W\le W$. Keep the first
+$j$ line and consider just the tail of $h$ cells,
+assuming $h\to\infty$. One can pack these cells
+into a pure $a$ line, or into the $j$ line at
+$(0,1)$ except for $O(1)$ cells, since
+$\min(W,C)\ge h-O(1)$. In the latter comparison
+put any overflow along the $a$ direction. This
+changes either moment of the idealized pure
+replacement by $O(h)$. Taking the more favorable
+of the two volume changes in \eqref{localcost}
+gives
+\[
+ 3R-\min\{R+2Q,R+2P\}
+   =2(R-\min(P,Q))\le o(h^2).
+\]
+Thus $L=h-D_*$ with $D_*=o(h)$ in the tail.
+Use the comparison in this long direction. Now
+$l\le D_*+O(1)$, $I=O(\sqrt h D_*)$, and the
+perpendicular pair count is at most
+$\binom{D_*+1}2$. The possible overflow again
+changes the moments by only $O(h)$. From
+\eqref{localcost} and \eqref{pair} we obtain
+\[
+ (h-D_*-1)D_*\le
+ O(D_*^2+\sqrt h D_*+h+h^2(D_*+1)/B),
+\]
+so $D_*=O(1)$. Both long lines are at $i=0$,
+completing the induction. All bounds are sequential:
+a failure with the number of exceptions tending
+to infinity would persist on a subsequence in one
+of the cases just treated.
+\end{proof}
+
+\section{Returning to words}
+\begin{proof}[Proof of Theorem~\ref{main}]
+In the one-free-letter step, the added tuples are
+covered by a bounded number of lines and a bounded
+number of individual tuples by Lemma~\ref{last}.
+Every tuple lies above some relevant pair. Each
+line is a chain in the order of the three specified
+coordinates, and the tuples obtained from it by
+a single allowable unit change of a given coordinate
+also form a chain. All changes to the two frontiers
+are among the changed tuples and these immediate
+neighbors. Hence the frontier bounds increase by
+at most an absolute constant. Passing between the
+pair, triple and full tuple levels does not increase
+frontier sizes: after subtracting the position
+indices, the unspecified slots have order-preserving
+least and greatest extensions \cite[Section 2]{Search}.
+The final clique costs a bounded number by
+\cite[Lemma 5]{Lines}.
+
+Lemma~\ref{first} supplies the required starting
+bound at the pair level. An interior partial cell
+there uses a shifted optimal graph, whose frontiers
+are bounded by \cite[Theorem 2]{AFNW}, or by the
+rank-two starting point of \cite{Search}. Filling
+or omitting this one cell costs only a bounded
+change. Outside it the two corresponding whole-cell
+ideals bound the frontiers. The case $y=o(k^2)$
+in Section 1 is covered by the same reasoning on
+the lifted diagrams of \cite{Triples}.
+
+At an interior limiting fraction of the original
+binomial step, use the bounded triple result
+\cite[Theorem 1]{Triples} on the link. At the upper
+endpoint restrict to $[k+1]$ and take the reversed
+complement. The resulting shifted optimum has size
+$o(k^3)$ and thus a common first letter by
+\cite[Theorem 1]{Common}, except at the listed
+exceptional sizes with zero common intersection.
+With a common letter erase it, use the optimal
+triple bound and restore it, adding at most one
+minimal missing tuple off the star. The exceptional
+models are a complete star on a fixed set of letters
+together with at most four further words. If the
+star is unbounded, its fixed letters are initial
+by their frequencies and shifting. If bounded, the
+family itself has bounded size. In either case
+both frontiers are bounded, since each single-word
+change affects only that word and its immediate
+neighbors in the order. The empty and full cases
+are immediate. Restriction, restoration of unused
+letters and reversed complementation cost at most
+an additive constant at each of the boundedly many
+steps. A sequence with a frontier tending to infinity
+is therefore impossible.
+\end{proof}
+
+\section{Checks and scope}
+The script \href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.0.0/checks/four_frontiers.py}{\texttt{four\_frontiers.py}} constructs families of
+four-sets and recounts induced edges by multiplicities of
+three-sets, with contacts into the complete family counted
+separately. This verifies 96 two-free-letter diagrams
+and 226 one-free-letter diagrams directly. It also
+enumerates the ideals of Section 5 with $2\le q\le22$
+by nesting triangular layers, each encoded by a strict
+partition. There are 57,305 ideals in this test, of
+which 52,799 use at least one cell with $i>0$.
+
+For a separate score test take $B=8q^2+1$ and allow
+both pure directions without a cap. For each ideal
+compare its best one-segment adjustment with those of
+the two pure lines for every integral
+$|t|\le\lfloor B/2\rfloor$. The differences are affine
+between the sign changes of the residuals, so endpoints
+and integer neighbors of crossings suffice. Every
+nonpure score in this test lost strictly to at least
+one pure candidate. This is a local calculation.
+The comparison with an arbitrary preceding base in
+the proof allows changes of the extremal contacts
+elsewhere and a restricted cap.
+
+The file \href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.0.0/lean/FourFrontiers.lean}{\texttt{FourFrontiers.lean}} checks selected
+identities for cells and offsets, the limiting price
+test, slope estimates and the pair-count margins.
+The structural statements, the preceding localization
+papers and the limiting arguments require independent
+mathematical review. In particular these finite tests
+supply neither the constant in Theorem~\ref{main} nor
+a proof of the asymptotic comparisons.
+
+No priority claim is made.
+
+\section*{Sources and verification}
+The \href{https://github.com/Kohze/kleitman-west-bounded-rank-four/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.0.0/Bounded-Frontiers-at-Rank-Four.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-bounded-rank-four/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+declarations. The main theorems rely on the written proofs.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.
+
+\begin{thebibliography}{99}
+\bibitem{Lines} R. Gounder and S. Schmidt, \emph{Optimal clique
+extensions in Johnson graphs}, companion preprint, 30 December 2026.
+\bibitem{Triples} R. Gounder and S. Schmidt, \emph{Bounded frontiers
+for optimal triple systems}, companion preprint, 30 December 2026.
+\bibitem{TriplesRec} R. Gounder and S. Schmidt, \emph{The Kleitman--West
+problem for triples}, companion preprint, 30 December 2026.
+\bibitem{Search} R. Gounder and S. Schmidt, \emph{A subexponential
+algorithm for the Kleitman--West problem}, companion preprint,
+30 December 2026.
+\bibitem{Frequency} R. Gounder and S. Schmidt, \emph{How often
+signed orders fail for triples}, companion preprint, 30 December 2026.
+\bibitem{Common} R. Gounder and S. Schmidt, \emph{Common elements
+in optimal Johnson families}, companion preprint, 30 December 2026.
+\bibitem{AFNW} B. M. \'Abrego, S. Fern\'andez-Merchant, M. G. Neubauer
+and W. Watkins, \emph{Sum of squares of degrees in a graph},
+\href{https://arxiv.org/abs/0808.2234}{arXiv:0808.2234}.
+\bibitem{Sparse} R. Gounder and S. Schmidt, \emph{Exact rank reduction
+for sparse Johnson families}, companion preprint, 30 December 2026.
+\bibitem{Mixed} R. Gounder and S. Schmidt, \emph{Mixed extremal
+shapes near complete Johnson families}, companion preprint,
+30 December 2026.
+\bibitem{AK} R. Ahlswede and G. O. H. Katona,
+\href{https://real.mtak.hu/21103/1/paper_37.pdf}{\emph{Graphs with
+maximal number of adjacent pairs of edges}}, Acta Math. Acad.
+Sci. Hungar. \textbf{32} (1978), 97--120.
+\bibitem{Zeng} J. Zeng, \emph{Uniform asymptotics for the Kleitman--West
+problem}, \href{https://arxiv.org/abs/2611.05162}{arXiv:2611.05162}.
+\end{thebibliography}
+\end{document}
